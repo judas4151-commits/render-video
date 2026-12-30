@@ -25,7 +25,7 @@ caps = []
 for a, b, text in groups:
     s, _ = w(a); _, e = w(b)
     caps.append({"start": s, "end": round(e + 0.15, 3), "text": text})
-caps[-1]["end"] = 16.9
+caps[-1]["end"] = min(16.9, round(caps[-1]["end"] + 0.45, 3))
 for i in range(len(caps) - 1):
     caps[i]["end"] = min(caps[i]["end"], round(caps[i + 1]["start"] - 0.02, 3))
 P["captions"] = caps
