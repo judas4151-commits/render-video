@@ -3,7 +3,8 @@ import copy, json
 P = json.load(open("./project.json"))
 words = json.load(open("./vo-words.json"))
 OFF = 0.25  # head pad added to VO wav
-TOTAL = 17.2
+TOTAL = round(words[-1]["end"] + OFF + 1.0, 1)
+K = TOTAL / 17.2  # scale shot boundaries to new VO length
 
 def w(i):  # word start/end with offset
     return round(words[i]["start"] + OFF, 3), round(words[i]["end"] + OFF, 3)
@@ -25,7 +26,7 @@ caps = []
 for a, b, text in groups:
     s, _ = w(a); _, e = w(b)
     caps.append({"start": s, "end": round(e + 0.15, 3), "text": text})
-caps[-1]["end"] = min(16.9, round(caps[-1]["end"] + 0.45, 3))
+caps[-1]["end"] = round(caps[-1]["end"] + 0.45, 3)
 for i in range(len(caps) - 1):
     caps[i]["end"] = min(caps[i]["end"], round(caps[i + 1]["start"] - 0.02, 3))
 P["captions"] = caps
@@ -67,11 +68,11 @@ def retime(shot, start, end, froms):
     return shot
 
 old = P["shots"]
-s1 = retime(old[0], 0, 3.6, {"t1b": 1.7, "bulb": 1.85, "arr1": 2.05})
-s2 = retime(old[1], 3.6, 5.75, {"note": 0.7})
-s3 = retime(old[2], 5.75, 9.85, {"t3b": 1.55, "script": 0.4, "arr3": 2.1})
-s4 = retime(old[3], 9.85, 13.55, {"t4b": 1.4, "bulb2": 1.55})
-s5 = retime(old[3], 13.55, TOTAL, {"t4b": 1.6, "bulb2": 1.75})
+s1 = retime(old[0], 0, round(3.6*K,2), {"t1b": 1.7, "bulb": 1.85, "arr1": 2.05})
+s2 = retime(old[1], round(3.6*K,2), round(5.75*K,2), {"note": 0.7})
+s3 = retime(old[2], round(5.75*K,2), round(9.85*K,2), {"t3b": 1.55, "script": 0.4, "arr3": 2.1})
+s4 = retime(old[3], round(9.85*K,2), round(13.55*K,2), {"t4b": 1.4, "bulb2": 1.55})
+s5 = retime(old[3], round(13.55*K,2), TOTAL, {"t4b": 1.6, "bulb2": 1.75})
 # s5 texts + ids
 for layer in s5["layers"]:
     layer["id"] = layer["id"].replace("4", "5").replace("bulb2", "bulb5")
@@ -85,10 +86,10 @@ P["voice"] = {"path": "vo-ardi-padded.wav", "lead": 0, "tail": 0}
 P["music"]["gain"] = 0.07
 P["ambience"][0].update({"end": TOTAL, "gain": 0.025})
 P["sfx"] = [
-    {"time": 1.85, "kind": "pop", "gain": 0.07},
-    {"time": 5.9, "kind": "paper", "gain": 0.07},
-    {"time": 10.26, "kind": "tap", "gain": 0.07},
-    {"time": 15.18, "kind": "chime", "gain": 0.07},
+    {"time": round(1.85*K,2), "kind": "pop", "gain": 0.07},
+    {"time": round(5.9*K,2), "kind": "paper", "gain": 0.07},
+    {"time": round(10.26*K,2), "kind": "tap", "gain": 0.07},
+    {"time": round(15.18*K,2), "kind": "chime", "gain": 0.07},
 ]
 P["reference_review"]["capability"] = {
     "mode": "limited",

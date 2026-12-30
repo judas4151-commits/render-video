@@ -25,7 +25,7 @@ cd "$SKILL" && npm ci && cd "$WORK"
 
 echo "== generate VO Edge-TTS =="
 python3 vo-gen.py
-ffmpeg -y -v error -i vo-ardi.mp3 -af "adelay=250|250,apad=whole_dur=17.2" -ar 48000 vo-ardi-padded.wav
+ffmpeg -y -v error -i vo-ardi.mp3 -af "adelay=250|250,apad=whole_dur=21" -ar 48000 vo-ardi-padded.wav
 
 echo "== build project =="
 python3 build-vo-project.py
@@ -33,7 +33,7 @@ sed -i "s|/home/hatch/workspace/custom-skills/directing_stickman_videos|$SKILL|g
 
 echo "== validate + render =="
 node "$SKILL/scripts/autopilot.mjs" validate project-vo.json || true
-node "$SKILL/scripts/autopilot.mjs" preview project-vo.json --replace
+node "$SKILL/scripts/autopilot.mjs" preview project-vo.json --seconds 25 --replace
 FILM="$(find . -name preview.mp4 -not -path './repo/*' | head -1)"
 cp "$FILM" "$ROOT/out/tes-b1-menguap-menular-vo-github.mp4"
 ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$ROOT/out/tes-b1-menguap-menular-vo-github.mp4"
