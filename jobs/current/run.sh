@@ -25,7 +25,7 @@ cd "$SKILL" && npm ci && cd "$WORK"
 
 echo "== generate VO Edge-TTS =="
 python3 vo-gen.py
-ffmpeg -y -v error -i vo-ardi.mp3 -af "adelay=250|250,apad=whole_dur=21" -ar 48000 vo-ardi-padded.wav
+ffmpeg -y -v error -i vo-ardi.mp3 -af "adelay=250|250,apad=whole_dur=20" -ar 48000 vo-ardi-padded.wav
 
 echo "== build project =="
 python3 build-vo-project.py
