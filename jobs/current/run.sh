@@ -13,7 +13,7 @@ cd "$WORK"
 echo "== clone skill (sparse) =="
 git clone --depth 1 --filter=blob:none --sparse https://github.com/doorlessai/stickman-video-director repo
 cd repo
-git sparse-checkout set skills/directing-stickman-videos/scripts skills/directing-stickman-videos/assets/b1 skills/directing-stickman-videos/assets/b-audio-library skills/directing-stickman-videos/examples/b1
+git sparse-checkout set skills/directing-stickman-videos/scripts skills/directing-stickman-videos/assets/b1 skills/directing-stickman-videos/assets/b-audio-library skills/directing-stickman-videos/assets/fonts skills/directing-stickman-videos/examples/b1
 cd ..
 SKILL="$WORK/repo/skills/directing-stickman-videos"
 ls "$SKILL"
