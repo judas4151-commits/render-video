@@ -48,7 +48,15 @@ async def main():
     _c.SSL_CTX = ctx
     parts, all_words, offset = [], [], 0.0
     for i, (text, rate, pitch, pause) in enumerate(SEGMENTS):
-        path, words = await gen(ctx, i, text, rate, pitch)
+        for attempt in range(3):
+            try:
+                path, words = await gen(ctx, i, text, rate, pitch)
+                break
+            except Exception as e:
+                print(f"seg{i} attempt {attempt} failed: {e!r}", flush=True)
+                if attempt == 2:
+                    raise
+                await asyncio.sleep(3)
         dur = duration(path)
         for w in words:
             all_words.append({
