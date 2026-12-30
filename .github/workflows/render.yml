@@ -1,0 +1,32 @@
+name: render
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "jobs/**"
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install ffmpeg + python tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-pip
+          pip install -q edge-tts
+      - name: Run render job
+        run: |
+          mkdir -p out
+          bash jobs/current/run.sh
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: render-output
+          path: out/
+          retention-days: 14
