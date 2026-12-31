@@ -5,12 +5,12 @@ import aiohttp, edge_tts
 # Per-sentence prosody: rate/pitch variation + natural pauses so Ardi
 # sounds expressive instead of flat/robotic. Word order/count unchanged.
 SEGMENTS = [
-    ("Baru lihat orang menguap, eh kamu ikut menguap?", "+8%", "+6Hz", 0.35),
-    ("Itu bukan kebetulan.", "-2%", "-4Hz", 0.40),
-    ("Otakmu punya sel peniru, yang ikut merasakan gerakan orang lain.", "+2%", "+2Hz", 0.35),
-    ("Makin dekat orangnya, makin kuat efeknya.", "+6%", "+4Hz", 0.45),
-    ("Jadi menguap itu menular...", "-4%", "+6Hz", 0.35),
-    ("lewat empati!", "+4%", "+12Hz", 0.0),
+    ("Baru dengar ini, napasmu jadi manual.", "+8%", "+6Hz", 0.35),
+    ("Serius. Sekarang kamu sadar tiap tarikan napas.", "-2%", "-2Hz", 0.40),
+    ("Biasanya otakmu mengatur napas otomatis, tanpa kamu pikirkan.", "+2%", "+2Hz", 0.35),
+    ("Begitu disadari, otak menyerahkan kendalinya ke kamu.", "+6%", "+4Hz", 0.45),
+    ("Maaf ya...", "-6%", "+2Hz", 0.50),
+    ("sekarang napas sendiri!", "+4%", "+12Hz", 0.0),
 ]
 
 

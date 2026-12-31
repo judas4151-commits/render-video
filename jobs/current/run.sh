@@ -35,6 +35,6 @@ echo "== validate + render =="
 node "$SKILL/scripts/autopilot.mjs" validate project-vo.json || true
 node "$SKILL/scripts/autopilot.mjs" preview project-vo.json --seconds 25 --replace
 FILM="$(find . -name preview.mp4 -not -path './repo/*' | head -1)"
-cp "$FILM" "$ROOT/out/tes-b1-menguap-menular-vo-github.mp4"
-ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$ROOT/out/tes-b1-menguap-menular-vo-github.mp4"
+cp "$FILM" "$ROOT/out/ep02-napas-manual.mp4"
+ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$ROOT/out/ep02-napas-manual.mp4"
 echo "RENDER_OK"

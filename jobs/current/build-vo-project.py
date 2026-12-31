@@ -11,16 +11,16 @@ def w(i):  # word start/end with offset
 
 # caption groups by word index ranges, text exactly as spoken
 groups = [
-    (0, 3, "Baru lihat orang menguap,"),
-    (4, 7, "eh, kamu ikut menguap?"),
-    (8, 10, "Itu bukan kebetulan."),
-    (11, 14, "Otakmu punya sel peniru,"),
-    (15, 17, "yang ikut merasakan"),
-    (18, 20, "gerakan orang lain."),
-    (21, 23, "Makin dekat orangnya,"),
-    (24, 26, "makin kuat efeknya."),
-    (27, 30, "Jadi menguap itu menular..."),
-    (31, 32, "lewat empati!"),
+    (0, 2, "Baru dengar ini,"),
+    (3, 5, "napasmu jadi manual."),
+    (6, 9, "Serius. Sekarang kamu sadar"),
+    (10, 12, "tiap tarikan napas."),
+    (13, 16, "Biasanya otakmu mengatur napas"),
+    (17, 20, "otomatis, tanpa kamu pikirkan."),
+    (21, 23, "Begitu disadari, otak"),
+    (24, 27, "menyerahkan kendalinya ke kamu."),
+    (28, 29, "Maaf ya..."),
+    (30, 32, "sekarang napas sendiri!"),
 ]
 caps = []
 for a, b, text in groups:
@@ -76,10 +76,14 @@ s5 = retime(old[3], round(13.55*K,2), TOTAL, {"t4b": 1.6, "bulb2": 1.75})
 # s5 texts + ids
 for layer in s5["layers"]:
     layer["id"] = layer["id"].replace("4", "5").replace("bulb2", "bulb5")
-    if layer["id"] == "t5a": layer["text"] = "MENULAR LEWAT"
-    if layer["id"] == "t5b": layer["text"] = "EMPATI!"
+    if layer["id"] == "t5a": layer["text"] = "KENDALI"
+    if layer["id"] == "t5b": layer["text"] = "DI KAMU!"
 s5["portrait"]["intent"] = "Penutup: menular lewat empati, judul akhir dan bohlam"
 s5["portrait"]["regions"][0]["layer_ids"] = [l["id"] for l in s5["layers"]]
+TEXTS = {"t1a":"NAPASMU","t1b":"MANUAL?","t2a":"BUKAN","t2b":"OTOMATIS.","t3a":"OTAK","t3b":"MENYERAHKAN","t4a":"SADAR =","t4b":"MANUAL!"}
+for _shot in (s1,s2,s3,s4):
+    for _l in _shot["layers"]:
+        if _l.get("id") in TEXTS: _l["text"] = TEXTS[_l["id"]]
 P["shots"] = [s1, s2, s3, s4, s5]
 
 P["voice"] = {"path": "vo-ardi-padded.wav", "lead": 0, "tail": 0}
