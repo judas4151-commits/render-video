@@ -3,7 +3,7 @@ import copy, json
 P = json.load(open("./project.json"))
 words = json.load(open("./vo-words.json"))
 OFF = 0.25  # head pad added to VO wav
-TOTAL = round(words[-1]["end"] + OFF + 1.0, 1)
+TOTAL = round(json.load(open("./vo-meta.json"))["duration"] + OFF, 3)  # must equal voice wav length exactly
 K = TOTAL / 17.2  # scale shot boundaries to new VO length
 
 def w(i):  # word start/end with offset

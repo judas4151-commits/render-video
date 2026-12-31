@@ -83,6 +83,7 @@ async def main():
         ["ffmpeg", "-y", "-v", "error"] + inputs +
         ["-filter_complex", ";".join(filt), "-map", "[out]",
          "-codec:a", "libmp3lame", "-q:a", "2", "./vo-ardi.mp3"])
+    json.dump({"duration": round(offset, 3)}, open("./vo-meta.json", "w"))
     json.dump(all_words, open("./vo-words.json", "w"),
               ensure_ascii=False, indent=1)
     print(f"words={len(all_words)} last_end={all_words[-1]['end']:.3f}")
